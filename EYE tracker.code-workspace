@@ -1,0 +1,15 @@
+{
+	"folders": [
+		{
+			"name": "EYE tracker",
+			"path": "."
+		},
+		{
+			"name": "data",
+			"path": "../Downloads/data"
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "EYE tracker"
+	}
+}
