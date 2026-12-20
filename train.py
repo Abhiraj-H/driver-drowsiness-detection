@@ -33,8 +33,9 @@ def build_model(input_shape=(24, 24, 1)):
     return model
 
 def main():
-    train_dir = '/Users/ash8000/Downloads/data/train'
-    val_dir = '/Users/ash8000/Downloads/data/val'
+    root = os.environ.get("EYE_DATA_DIR", "data")
+    train_dir = os.path.join(root, "train")
+    val_dir = os.path.join(root, "val")
     
     if not os.path.exists(train_dir) or not os.path.exists(val_dir):
         print(f"Dataset directories not found. Please ensure {train_dir} and {val_dir} exist.")

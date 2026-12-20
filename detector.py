@@ -8,6 +8,7 @@ if os.path.exists(venv_python) and sys.executable != venv_python:
     os.execv(venv_python, [venv_python] + sys.argv)
 
 import cv2
+from scoring import next_score
 import numpy as np
 from tensorflow.keras.models import load_model
 
@@ -24,7 +25,7 @@ RIGHT_EYE_X_START = 0.54
 RIGHT_EYE_X_END   = 0.96
 
 SLEEPY_THRESHOLD  = 0.55   # CNN confidence above which an eye is "sleepy"
-SCORE_THRESHOLD   = 20     # consecutive frames before alert fires
+SCORE_THRESHOLD   = 20     # accumulated points before alert fires
 DECAY_RATE        = 1      # score points removed per frame when awake
 
 def crop_eye(face_gray, x_start_frac, x_end_frac):
@@ -127,13 +128,7 @@ def main():
                 both_eyes_sleepy = True
 
         # ── Score accumulation ──────────────────────────────────────────────
-        if face_detected:
-            if both_eyes_sleepy:
-                score += 1
-            else:
-                score = max(0, score - DECAY_RATE)
-        else:
-            score = max(0, score - DECAY_RATE)
+        score = next_score(score, face_detected, both_eyes_sleepy, DECAY_RATE)
 
         # ── HUD: progress bar ───────────────────────────────────────────────
         bar_max_w = width - 40

@@ -1,21 +1,18 @@
-# Driver Drowsiness Detection System
+# Driver drowsiness detection
 
-This project implements a real-time driver drowsiness detection system using a webcam, OpenCV, and a Convolutional Neural Network (CNN).
+A webcam experiment that classifies two 24 × 24 grayscale eye crops with a Keras CNN. When both sleepy scores exceed 0.55 the counter increases by one. Other frames reduce the counter by one, down to zero. The overlay warns at 20 points.
 
-## Features
-- Real-time eye state detection (Awake/Sleepy).
-- Alert system that triggers when drowsiness is detected for a sustained period.
-- Presentation generator script.
 
-## Files
-- `detector.py`: Main script for real-time detection.
-- `train.py`: Script for training the CNN model.
-- `drowsiness_model.h5`: Pre-trained CNN model (ignored by git due to size).
-- `generate_ppt.py`: Script to generate a presentation about the project.
-- `requirements.txt`: List of dependencies.
+```mermaid
+flowchart LR
+    A[Webcam] --> B[Face detection] --> C[Left and right eye crops] --> D[CNN] --> E[Frame counter] --> F[Alert]
+```
 
-## Setup
-1. Create a virtual environment: `python -m venv .venv`
-2. Activate it: `source .venv/bin/activate`
-3. Install dependencies: `pip install -r requirements.txt`
-4. Run the detector: `python detector.py`
+## Reproduce the demo
+
+1. Create a virtual environment and run `python -m pip install -r requirements.txt`.
+2. Put labeled images under `data/train/awake`, `data/train/sleepy`, `data/val/awake` and `data/val/sleepy`. Set `EYE_DATA_DIR` to change the data root. Keep each person in one split.
+3. From the repository root run `python train.py` to create `drowsiness_model.h5`. Images and weights are not bundled.
+4. Run `python detector.py` with a webcam. Run `python -m unittest` to check the counter without a camera.
+
+The threshold depends on frame rate, face alignment and lighting. The repository provides no independent safety or accuracy evaluation. Use the demo in a stationary setting only.
